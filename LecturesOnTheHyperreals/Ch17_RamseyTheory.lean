@@ -1,4 +1,6 @@
 import LecturesOnTheHyperreals.Ch12_InternalFunctions
+import LecturesOnTheHyperreals.HindmanHyperfinite
+import LecturesOnTheHyperreals.HindmanBands
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Fintype.Pigeonhole
 
@@ -2060,5 +2062,21 @@ theorem paris_harrington_implies_finite_ramsey {r k m n : ℕ}
   fun c ↦ by
     obtain ⟨B, hsub, hm, _, hmono⟩ := hph c
     exact ⟨B, hsub, hm, hmono⟩
+
+/-! ## Companion: finite sums and products
+
+The Hindman sums-and-products question is distinct from the finite Ramsey
+theorem above. The companion module gives its transfer equivalence; this
+specialization identifies the witness size with the book's `omegaNat`.
+-/
+
+/-- A finite sums-and-products witness at every positive size is equivalent to a
+single internal witness of the book's canonical unlimited size. -/
+theorem finite_sums_products_iff_omegaNat {C : Type*} [Finite C] (color : ℕ → C) :
+    HindmanHyperfinite.FiniteProblem color ↔
+      ∃ A : HindmanHyperfinite.InternalFinset (hyperfilter ℕ),
+        HindmanHyperfinite.hypercard A = omegaNat ∧
+        ∃ j, HindmanHyperfinite.HyperWitness color j A :=
+  HindmanHyperfinite.finite_iff_hyperfinite color
 
 end Goldblatt.Ch17
